@@ -11,16 +11,13 @@ $students = [
 $passed = 0;
 $failed = 0;
 $total = 0;
-
 $topStudent = "";
 $topMark = 0;
-
 foreach ($students as $student) {
 
     $name = $student[0];
     $mark = $student[1];
 
-    // تحديد التقدير
     if ($mark >= 90) {
         $grade = "A";
     } elseif ($mark >= 80) {
@@ -33,35 +30,26 @@ foreach ($students as $student) {
         $grade = "F";
     }
 
-    // طباعة الاسم والدرجة والتقدير
-    echo "Student: $name <br>";
-    echo "Mark: $mark <br>";
-    echo "Grade: $grade <br><br>";
+    echo "$name, $mark, $grade <br>";
 
-    // عدد الناجحين والراسبين
     if ($mark >= 60) {
         $passed++;
     } else {
         $failed++;
     }
 
-    // مجموع الدرجات
     $total += $mark;
+    $average = $total / count($students);
 
-    // أعلى درجة
     if ($mark > $topMark) {
         $topMark = $mark;
         $topStudent = $name;
     }
 }
 
-// متوسط الدرجات
-$average = $total / count($students);
-
-// النتائج النهائية
 echo "Passed Students: $passed <br>";
 echo "Failed Students: $failed <br>";
 echo "Average Marks: $average <br>";
-echo "Top Student: $topStudent ($topMark)";
+echo "Top Student: $topStudent $topMark";
 
 ?>
